@@ -35,7 +35,7 @@ This line will result in the file media/system/js/fields/validate.js being sent 
 <field 
     name="telephone"
     type="telephone"
-    class="inputbox validate-numeric"
+    class="validate-numeric"
     …
 />
 ```
@@ -99,12 +99,12 @@ will reject the data if there is a letter "x" within the field.
 
 You can write your own javascript validation function as described below. The [com_exampleform](../../building-extensions/components/component-examples/example-form-component.md) example component (which can be downloaded from [here](https://github.com/joomla/manual-examples/tree/main/component-exampleform)) provides a working example of client-side validation.
 
-1. Step 1 Write the js function. (Although a regex is used below, you're obviously not limited to this). The value of the field is passed in the `value` parameter, and you should return `true` if the value is valid, or `false` if it isn't.
+1. Step 1 Write the js function. (Although a regex is used below, you're obviously not limited to this). The value of the field is passed in the `value` parameter. The HTML element corresponding to the field is passed in the `element` parameter. The function should return `true` if the value is valid, or `false` if it isn't. 
 
 ```js title="no-uppercase.js"
 window.onload = (event) => {
     document.formvalidator.setHandler('noUppercase',
-        function (value) {
+        function (value, element) {
             // look for any uppercase characters 
             regex=/[A-Z]/g;
             // we should return false if any uppercase characters are found
@@ -147,9 +147,14 @@ You can define a custom error message by specifying the data-validation-text att
 <field 
     name="message"
     type="text"
-    class="inputbox validate-noUppercase"
+    class="validate-noUppercase"
     data-validation-text="Error: No uppercase letters are allowed"
     ... />
 ```
+
+Note that there is an issue with specifying a language constant for the data-validation-text;
+see [data-validation-text fix](https://github.com/joomla/joomla-cms/pull/48417).
+This pull request proposes using an attribute `validationtext=` (which can be set to a language constant),
+and then `data-validation-text` will be set to the translation of this language constant.
 
 **This applies to the client-side validation only! It has no effect on the server-side validation!**

@@ -38,6 +38,17 @@ The event Group refers to the group of plugins which Joomla ensures are imported
 | [onContentBeforeChangeState](./content.md#oncontentbeforechangestate) | In Model, before a set of records changes state | Content      |  4.0  |
 | [onContentChangeState](./content.md#oncontentchangestate) | In Model, after a set of records changes state | Content          |  before 4.0  |
 | [onCategoryChangeState](./content.md#oncategorychangestate) | In Model, before a set of category records changes state | Content     |  before 4.0  |
+| [onStartIndex](./finder.md#onstartindex) | Smart Search is starting to build the index | Finder     |  before 4.0  |
+| [onBeforeIndex](./finder.md#onbeforeindex) | Before Smart Search indexes a batch of items | Finder     |  before 4.0  |
+| [onBuildIndex](./finder.md#onbuildindex) | Smart Search is indexing a batch of items | Finder     |  before 4.0  |
+| [onPrepareFinderContent](./finder.md#onpreparefindercontent) | Before an item is stored in the Smart Search index | Finder     |  before 4.0  |
+| [onFinderGarbageCollection](./finder.md#onfindergarbagecollection) | Removing items which no longer exist from the Smart Search index | Finder     |  4.2  |
+| [onFinderBeforeSave](./finder.md#onfinderbeforesave) | Before a record is saved, triggered by the "Content - Smart Search" plugin | Finder     |  before 4.0  |
+| [onFinderAfterSave](./finder.md#onfinderaftersave) | After a record is saved, triggered by the "Content - Smart Search" plugin | Finder     |  before 4.0  |
+| [onFinderAfterDelete](./finder.md#onfinderafterdelete) | After a record is deleted, triggered by the "Content - Smart Search" plugin | Finder     |  before 4.0  |
+| [onFinderChangeState](./finder.md#onfinderchangestate) | After a set of records changes state, triggered by the "Content - Smart Search" plugin | Finder     |  before 4.0  |
+| [onFinderCategoryChangeState](./finder.md#onfindercategorychangestate) | After a set of category records changes state, triggered by the "Content - Smart Search" plugin | Finder     |  before 4.0  |
+| [onFinderResult](./finder.md#onfinderresult) | Before a Smart Search result is displayed | Finder / Content     |  4.0  |
 | [onInstallerAddInstallationTab](./installer.md#oninstalleraddinstallationtab) | In com_installer, in building the Install / Extensions form | Installer     |  before 4.0  |
 | [onInstallerBeforePackageDownload](./installer.md#oninstallerbeforepackagedownload) | In Installer, before a package is downloaded | Installer     |  before 4.0  |
 | [onInstallerBeforeUpdateSiteDownload](./installer.md#oninstallerbeforeupdatesitedownload) | In Installer, before an update site is downloaded | Installer     |  5.3  |
@@ -50,4 +61,26 @@ The event Group refers to the group of plugins which Joomla ensures are imported
 | [onRenderModule](./module.md#onrendermodule) | After getting the raw module output | System (Module)     |  before 4.0  |
 | [onAfterRenderModule](./module.md#onafterrendermodule) | After the module style has been applied to the module raw output | System (Module)     |  before 4.0  |
 | [onAfterRenderModules](./module.md#onafterrendermodules) | After rendering of all modules for a template position  | System (Module)     |  before 4.0  |
-
+| [onUserAuthenticate](./user-auth.md#onuserauthenticate) | To authenticate a user  | System (Authentication)     |  before 4.0  |
+| [onUserLoginFailure](./user-auth.md#onuserloginfailure) | The user fails authentication  | User |  before 4.0  |
+| [onUserAuthorisation](./user-auth.md#onuserauthorisation) | To perform user authorisation  | User |  before 4.0  |
+| [onUserAuthorisationFailure](./user-auth.md#onuserauthorisationfailure) | User authorisation fails | User |  before 4.0  |
+| [onUserLogin](./user-auth.md#onuserlogin) | User has successfully passed authentication and authorisation | User |  before 4.0  |
+| [onUserAfterLogin](./user-auth.md#onuserafterlogin) | User has successfully logged on | User |  before 4.0  |
+| [onUserLogout](./user-auth.md#onuserlogout) | User is logging out | User |  before 4.0  |
+| [onUserAfterLogout](./user-auth.md#onuserafterlogout) | User has successfully logged out | User |  before 4.0  |
+| [onUserLogoutFailure](./user-auth.md#onuserlogoutfailure) | A problem with a user logout has arisen | User |  before 4.0  |
+| [onUserBeforeSave](./user-auth.md#onuserbeforesave) | Before saving a Users record | User |  before 4.0  |
+| [onUserAfterSave](./user-auth.md#onuseraftersave) | After saving a Users record | User |  before 4.0  |
+| [onUserBeforeDelete](./user-auth.md#onuserbeforedelete) | Before deleting a Users record | User |  before 4.0  |
+| [onUserAfterDelete](./user-auth.md#onuserafterdelete) | After deleting a Users record | User |  before 4.0  |
+| [onUserBeforeSaveGroup](./user-auth.md#onuserbeforesavegroup) | Before saving a Usergroups record | User |  before 4.0  |
+| [onUserAfterSaveGroup](./user-auth.md#onuseraftersavegroup) | After saving a Usergroups record | User |  before 4.0  |
+| [onUserBeforeDeleteGroup](./user-auth.md#onuserbeforedeletegroup) | Before deleting a Usergroups record | User |  before 4.0  |
+| [onUserAfterDeleteGroup](./user-auth.md#onuserafterdeletegroup) | After deleting a Usergroups record | User |  before 4.0  |
+| [onUserAfterRemind](./user-auth.md#onuserafterremind) | After emailing a username reminder | User |  before 4.0  |
+| [onUserBeforeResetRequest](./user-auth.md#onuserbeforeresetrequest) | Before sending an email to reset a password | User |  4.2  |
+| [onUserAfterResetRequest](./user-auth.md#onuserafterresetrequest) | After sending an email to reset a password | User |  4.2  |
+| [onUserBeforeResetComplete](./user-auth.md#onuserbeforeresetcomplete) | Before updating a forgotten password which has been reset | User |  4.2  |
+| [onUserAfterResetComplete](./user-auth.md#onuserafterresetcomplete) | After updating a forgotten password which has been reset | User |  4.2  |
+| [onUserLoginButtons](./user-auth.md#onuserloginbuttons) | To allow buttons to be added to the logon form | User |  4.0  |
