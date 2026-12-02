@@ -65,6 +65,7 @@ COM_EXAMPLE_LANDMARKS_LOCATION="Location"
 // highlight-next-line
 COM_EXAMPLE_LANDMARKS_REFERENCE="Reference"
 ; Admin landmarks view - filter fields
+COM_EXAMPLE_FILTER_SEARCH_DESC="Search in landmark name"
 COM_EXAMPLE_LANDMARK_TITLE_ASCENDING="Name ascending"
 COM_EXAMPLE_LANDMARK_TITLE_DESCENDING="Name descending"
 COM_EXAMPLE_LANDMARK_LOCATION_ASCENDING="Location ascending"
