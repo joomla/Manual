@@ -809,7 +809,7 @@ This forces the browser to request the new file rather than using a cached copy.
 ### importmap
 
 This requires you to be running a version of Joomla at least 5.0,
-(and the [documentation for importmap](../../../general-concepts/web-asset-manager.md#working-with-esm-importmap) in this manual is only in version 5.0 and above).
+(and the documentation for importmap in this manual is only in version 5.0 and above).
 
 The [Leaflet Quick Start Guide](https://leafletjs.com/examples/quick-start/) suggests using an importmap.
 
