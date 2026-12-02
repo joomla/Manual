@@ -65,6 +65,7 @@ COM_EXAMPLE_LANDMARKS_LOCATION="Location"
 // highlight-next-line
 COM_EXAMPLE_LANDMARKS_REFERENCE="Reference"
 ; Admin landmarks view - filter fields
+COM_EXAMPLE_FILTER_SEARCH_DESC="Search in landmark name"
 COM_EXAMPLE_LANDMARK_TITLE_ASCENDING="Name ascending"
 COM_EXAMPLE_LANDMARK_TITLE_DESCENDING="Name descending"
 COM_EXAMPLE_LANDMARK_LOCATION_ASCENDING="Location ascending"
@@ -226,7 +227,7 @@ that it is correctly validated, and that it is correctly stored in the database.
   - also in the admin landmarks model add 'reference' to the SQL query select 
   
   - in the landmarks tmpl file include the table header and row for the new 'reference' column.
-  In the header use the `HTMLHelper::_('searchtools.sort'` function to make the column sortable,
+  In the header use the `HTMLHelper::_('searchtools.sort')` function to make the column sortable,
   centre the text, and give it 10% of the available width.
   
   - in the admin filter_landmarks.xml form and the 2 new `<option>` elements 

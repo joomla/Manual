@@ -12,7 +12,8 @@ and using JavaScript we display this location on a map.
 
 The code is available at [com_example step 15](https://github.com/joomla/manual-examples/tree/main/component-tutorial/step15_map).
 
-You can use a variety of solutions for the map tiles and the JavaScript library code.
+As described in the [Maps Module](../../modules/module-examples/map-module.md#background)
+you can use a variety of solutions for the map tiles and the JavaScript library code.
 In this step we use [leaflet](https://leafletjs.com/), which is a popular open source JavaScript library for drawing maps,
 and use the map tiles from [OpenStreetMap](https://www.openstreetmap.org/).
 
@@ -443,6 +444,7 @@ COM_EXAMPLE_LANDMARK_TITLE_LABEL="Name"
 // highlight-next-line
 COM_EXAMPLE_LANDMARKS_LOCATION="Location"
 ; Admin landmarks view - filter fields
+COM_EXAMPLE_FILTER_SEARCH_DESC="Search in landmark name"
 COM_EXAMPLE_LANDMARK_TITLE_ASCENDING="Name ascending"
 COM_EXAMPLE_LANDMARK_TITLE_DESCENDING="Name descending"
 // highlight-start
@@ -808,7 +810,7 @@ This forces the browser to request the new file rather than using a cached copy.
 ### importmap
 
 This requires you to be running a version of Joomla at least 5.0,
-(and the documentation for importmap in this manual is only in version 5.0 and above).
+(and the [documentation for importmap](../../../general-concepts/web-asset-manager.md#working-with-esm-importmap) in this manual is only in version 5.0 and above).
 
 The [Leaflet Quick Start Guide](https://leafletjs.com/examples/quick-start/) suggests using an importmap.
 

@@ -312,6 +312,7 @@ COM_EXAMPLE_LANDMARKS_VIEW_TITLE="Landmarks"
 COM_EXAMPLE_LANDMARKS_CAPTION="Table of Landmarks"
 COM_EXAMPLE_LANDMARK_TITLE_LABEL="Name"
 ; Admin landmarks view - filter fields
+COM_EXAMPLE_FILTER_SEARCH_DESC="Search in landmark name"
 COM_EXAMPLE_LANDMARK_TITLE_ASCENDING="Name ascending"
 COM_EXAMPLE_LANDMARK_TITLE_DESCENDING="Name descending"
 ; Admin landmarks view - confirmations

@@ -500,6 +500,11 @@ If you wish to use a field for filtering or column ordering then you must define
 2. **Filtering and Ordering changes** (see above, the code isn't repeated here) - the model calls getState to find the value of each filter field,
 and then applies the appropriate modifications to the SQL statement being formed.
 
+Joomla components such as com_content and com_contact provide searching using one of several different database fields.
+If you hover over their search field you can see how to specify the field to search,
+and this tooltip text is defined in the language string `<component name>_FILTER_SEARCH_DESC`.
+We search in the landmark name field only, and we describe this in the COM_EXAMPLE_FILTER_SEARCH_DESC language string.
+
 3. **Populate State**
 
 ```php
@@ -534,6 +539,7 @@ COM_EXAMPLE_LANDMARKS_CAPTION="Table of Landmarks"
 COM_EXAMPLE_LANDMARK_TITLE_LABEL="Name"
 // highlight-start
 ; Admin landmarks view - filter fields
+COM_EXAMPLE_FILTER_SEARCH_DESC="Search in landmark name"
 COM_EXAMPLE_LANDMARK_TITLE_ASCENDING="Name ascending"
 COM_EXAMPLE_LANDMARK_TITLE_DESCENDING="Name descending"
 // highlight-end
