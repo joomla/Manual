@@ -47,7 +47,7 @@ jform[myimage][alt_text]
 
 If you are storing both in a single database column then you will probably want to JSON-encode the pair of values first.
 
-A worked example can be found in the Component Tutorial [Step 14 Image](../../../building-extensions/components/component-development-tutorial/step14-image.md).  
+A worked example can be found in the Component Tutorial Step 14 Image.
 
 ## See Also
 
