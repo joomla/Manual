@@ -183,7 +183,7 @@ As the field attributes are included in the XML element which is passed to the v
 ```php
 <?php
 namespace Mycompany\Component\SampleForm2\Site\Rule;
-/defined('_JEXEC') or die('Restricted access');
+\defined('_JEXEC') or die('Restricted access');
 
 use Joomla\CMS\Form\FormRule;
 use Joomla\Registry\Registry;
