@@ -17,7 +17,7 @@ for the most common Bootstrap components.
 
 ## Bootstrap assets
 
-The Bootstrap files are registered with the [Web Asset Manager](../web-asset-manager.md) as the following assets:
+The Bootstrap files are registered with the [Web Asset Manager](../../web-asset-manager.md) as the following assets:
 
 | Asset name           | Type   | Provides                                              |
 |----------------------|--------|-------------------------------------------------------|
@@ -142,7 +142,7 @@ HTMLHelper::_('bootstrap.toast', $selector = '', $options = []);
 If you call the function without a selector, then it just loads the script.
 
 If you pass a CSS selector, then the selector and options are passed to the browser in the
-[Joomla script options](../javascript/adding-javascript.md#passing-variables-to-javascript), and when the page loads the Joomla script creates
+[Joomla script options](../../javascript/adding-javascript.md#passing-variables-to-javascript), and when the page loads the Joomla script creates
 a Bootstrap instance, using these options, for each element on the page which matches the selector.
 For example:
 

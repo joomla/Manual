@@ -1,6 +1,5 @@
 ---
 title: Namespaces
-sidebar_position: 2
 ---
 Namespacing was progressively introduced for Joomla classes over a number of Joomla 3.x releases. In Joomla 4 nearly all of the Joomla classes were namespaced, and it was expected that Joomla extensions were namespaced as well.
 

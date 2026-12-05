@@ -13,7 +13,7 @@ The Bootstrap helper provides 2 functions for [Bootstrap modals](https://getboot
 - `bootstrap.modal` just loads the modal script, for when you write the HTML of the modal yourself
 
 :::tip
-  Joomla also has its own [Joomla Dialog](../javascript/js-library/joomla-dialog.md) script,
+  Joomla also has its own [Joomla Dialog](../../javascript/js-library/joomla-dialog.md) script,
   which displays popups without needing Bootstrap, and which you can create and control fully from JavaScript.
 :::
 
