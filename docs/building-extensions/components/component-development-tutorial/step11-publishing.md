@@ -412,7 +412,7 @@ Here we've aligned with how Joomla presents this form, in one row with the descr
 The CSS classes col-lg-3 and col-lg-9 come from the Bootstrap Grid layout, with pages split into 12 columns,
 so that on large devices col-lg-3 occupies 25% and col-lg-9 occupies 75% of the whole.
 
-Here we've used a layout to output the published state field; you can read more about layouts in [Layouts](../../../general-concepts/layouts.md).
+Here we've used a layout to output the published state field; you can read more about layouts in [Layouts](../../../general-concepts/html/layouts.md).
 
 The layout 'joomla.edit.global' can be found in layouts/joomla/edit/global.php. 
 If you view the source you will see the names of the fields which it will display. 

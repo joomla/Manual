@@ -4,7 +4,7 @@ title: HTML Registry
 
 ## Introduction
 
-The HTML Registry class (not to be confused with the [Registry](./registry.md) utility class)
+The HTML Registry class (not to be confused with the [Registry](../registry.md) utility class)
 provides a set of reusable functions which are (in general) used to create snippets of HTML. 
 An example is the HTML for the column headers and little arrows shown at the top of the columns 
 in the administrator list of articles, and which control the sorting of the articles by those columns. 
@@ -100,9 +100,6 @@ it's easiest to follow the example of where they're called in the Joomla extensi
 backed up with examining the code in these Helper functions.
 You'll see, for example, that `sort` has a number of other parameters which aren't supplied in the above.
 
-The functions of the Bootstrap helper (`bootstrap.renderModal`, `bootstrap.startTabSet`, etc.)
-are described in the [Bootstrap](./bootstrap/index.md) section.
-
 ## Defining your own HTML Registry entries
 
 To define your own function you
@@ -139,7 +136,7 @@ class Something
 The namespace indicates that we're storing this on the administrator side, in src/Service/HTML/Something.php.
 It's usual for Joomla components to store it here, although strictly-speaking you can store it anywhere under your src directory. 
 
-Next we get the HTML Registry class from the [DIC](./dependency-injection/DIC.md),
+Next we get the HTML Registry class from the [DIC](../dependency-injection/DIC.md),
 and then call its `registry` method:
 
 ```php
@@ -165,7 +162,7 @@ The HTML Registry class also accepts a class instance as a value,
 which means that we can inject an object into its constructor,
 and then retrieve it later from elsewhere in the extension.
 
-The following example demonstrates a means of getting access to the [child DIC](./dependency-injection/extension-child-containers.md)
+The following example demonstrates a means of getting access to the [child DIC](../dependency-injection/extension-child-containers.md)
 from anywhere in the extension code. 
 Firstly we write the function code inside a class ChildContainer.php
 

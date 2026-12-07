@@ -149,7 +149,7 @@ There are 2 HTMLHelper functions used in the code:
 - `HTMLHelper::_('grid.id', $i, $item->id, false, 'cid', 'cb', $item->title)` - for displaying a checkbox for an individual record
 
 These are reusable functions for outputting snippets of HTML, 
-as described in [HTML Registry](../../../general-concepts/html-registry.md).
+as described in [HTML Registry](../../../general-concepts/html/html-registry.md).
 
 In this case we're using the `checkall` and `id` functions of the Joomla\CMS\HTML\Helpers\Grid class,
 as described in [Grid utility class API](cms-api://classes/Joomla-CMS-HTML-Helpers-Grid.html).
@@ -191,7 +191,7 @@ so you much include the form token as a security feature:
 <?php echo HTMLHelper::_('form.token'); ?>
 ```
 
-As you can see, this is another HTMLHelper function from the [HTML Registry](../../../general-concepts/html-registry.md).
+As you can see, this is another HTMLHelper function from the [HTML Registry](../../../general-concepts/html/html-registry.md).
 This time it is the `token` function of the Joomla\CMS\HTML\Helpers\Form class,
 as described in [Form utility class API](cms-api://classes/Joomla-CMS-HTML-Helpers-Form.html).
 

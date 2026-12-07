@@ -44,7 +44,7 @@ The scripts are ES modules which depend on the Joomla `core` script, so the Web 
 
 There are 3 ways to load the script of a Bootstrap component.
 
-1. Call the matching [HTML Registry](../html-registry.md) function of the Bootstrap helper class:
+1. Call the matching [HTML Registry](../html/html-registry.md) function of the Bootstrap helper class:
 
 ```php
 use Joomla\CMS\HTML\HTMLHelper;
