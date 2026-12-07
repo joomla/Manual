@@ -12,7 +12,6 @@ and using JavaScript we display this location on a map.
 
 The code is available at [com_example step 15](https://github.com/joomla/manual-examples/tree/main/component-tutorial/step15_map).
 
-As described in the [Maps Module](../../modules/module-examples/map-module.md#background)
 you can use a variety of solutions for the map tiles and the JavaScript library code.
 In this step we use [leaflet](https://leafletjs.com/), which is a popular open source JavaScript library for drawing maps,
 and use the map tiles from [OpenStreetMap](https://www.openstreetmap.org/).
