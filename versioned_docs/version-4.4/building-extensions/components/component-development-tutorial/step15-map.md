@@ -12,7 +12,7 @@ and using JavaScript we display this location on a map.
 
 The code is available at [com_example step 15](https://github.com/joomla/manual-examples/tree/main/component-tutorial/step15_map).
 
-You can use a variety of solutions for the map tiles and the JavaScript library code.
+you can use a variety of solutions for the map tiles and the JavaScript library code.
 In this step we use [leaflet](https://leafletjs.com/), which is a popular open source JavaScript library for drawing maps,
 and use the map tiles from [OpenStreetMap](https://www.openstreetmap.org/).
 
@@ -809,7 +809,7 @@ This forces the browser to request the new file rather than using a cached copy.
 ### importmap
 
 This requires you to be running a version of Joomla at least 5.0,
-(and the documentation for importmap in this manual is only in version 5.0 and above).
+(and the [documentation for importmap](../../../general-concepts/web-asset-manager.md#working-with-esm-importmap) in this manual is only in version 5.0 and above).
 
 The [Leaflet Quick Start Guide](https://leafletjs.com/examples/quick-start/) suggests using an importmap.
 
