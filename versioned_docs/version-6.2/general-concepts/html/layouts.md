@@ -1,5 +1,6 @@
 ---
 title: Layouts
+sidebar_position: 1
 ---
 
 ## Introduction
@@ -152,7 +153,7 @@ You can set options like as follows:
 $options = array('debug' => true, 'client' => 1, 'component' => 'com_content');
 ```
 
-Within the layout code the `$options` is available as a [Registry](./registry.md) object `$this->options`.
+Within the layout code the `$options` is available as a [Registry](../registry.md) object `$this->options`.
 
 ### Debug
 

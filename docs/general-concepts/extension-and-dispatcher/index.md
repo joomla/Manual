@@ -1,6 +1,5 @@
 ---
 title: Extension and Dispatcher Classes
-sidebar_position: 3
 ---
 The Extension and Dispatcher classes were introduced to the area of extension developers in Joomla 4, who now need to understand what they are. 
 
