@@ -3,17 +3,18 @@ sidebar_position: 2
 title: Time Form Field
 ---
 
-The **time** form field type provides a select list of integers with specified first, last and step values.
+The **time** form field type provides an input for a time of day. It renders as HTML `<input type="time">`; the value is a string `HH:MM` or `HH:MM:SS` (24-hour clock).
 
 - **type** (mandatory) must be *time*.
 - **name** (mandatory) is the unique name of the field.
 - **label** (mandatory) (translatable) is the field html label.
 - **description** (optional) (translatable) is the [field description](../standard-form-field-attributes.md#description).
-- **min**  (optional) The allowable minimal value of the field in seconds.
-- **max**  (optional) The allowable maximal value of the field in seconds.
-- **step**  (optional) The steps between different values in seconds.
-- **layout**  (optional) The name of the layout being used to render the field, default "joomla.form.field.time"
-
+- **default** (optional) is the default time, as `HH:MM` or `HH:MM:SS`. The string `now` gives the current time.
+- **min** (optional) is the earliest time allowed, as `HH:MM` or `HH:MM:SS`. Any other value is ignored.
+- **max** (optional) is the latest time allowed, as `HH:MM` or `HH:MM:SS`. Any other value is ignored.
+- **step** (optional) is the step between values, in seconds. Browsers use 60 when it is not set.
+- **filter** (optional) converts the time between UTC and a time zone: `SERVER_UTC` (the server time zone) or `USER_UTC` (the user's time zone). The time is shown in that time zone and saved in UTC, as a date and time (`Y-m-d H:i:s`). Without a filter, the time is shown and saved as it is (`now` is then the current time in UTC).
+- **layout** (optional) is the name of the layout being used to render the field, default "joomla.form.field.time".
 
 Implemented by: libraries/src/Form/Field/TimeField.php
 
@@ -21,38 +22,21 @@ Implemented by: libraries/src/Form/Field/TimeField.php
 
 ```xml
 <field
-        name="mytime" 
-        type="time" 
-        default="" 
-        label="Choose Time" 
-        description="TRANSLATABLE_STRING_KEY"
+    name="mytime"
+    type="time"
+    label="COM_EXAMPLE_TIME_LABEL"
+    description="COM_EXAMPLE_TIME_DESC"
+    default="09:00"
+    min="08:00"
+    max="18:00"
+    step="900"
 />
 ```
-### Note: Setting a default value
 
-A default value can be specified as a string time with colon separators in either `HH:MM:SS` or `HH:MM` format. If seconds are included in the default then the display will include a seconds field and a seconds selector in the clock popup. If only hours and minutes are specified then no seconds will be available for either text entry or from the selector - *unless* they are required by the value of max, min or step (see below)
+This field accepts a time between 08:00 and 18:00, in steps of 15 minutes.
 
-Unlike the calendar field it is **not** possible to use the string "now" to set the default attribute to use to the current time. 
+## Notes on min, max and step
 
-### Note: Using **max**, **min**, &amp; **step** and when seconds get included.
+The browser applies **min**, **max** and **step**: it marks a time outside the range, or between two steps, as invalid. The time picker that opens from the clock icon often does not respect them, and a time can still be typed in. They are not checked on the server, unless you add [validation](../standard-form-field-attributes.md#validate).
 
-The TimeField renders as HTML `<input type="time" ... >`. Text entry is provided for hours minutes and optionally seconds, separated by colons. Up and down arrow keys can be used to increment or decrement the selected value. To the right is a clock icon which, when clicked, pops up a selector for setting hour, minute and second values.
-
-The styling and layout of the control is defined by the browser and almost all current browsers have some limitations which you may need to be aware of - in particular the selector values shown when the clock icon is clicked generally do not respect the **min**, **max**, or **step** attributes, and their styling can not be changed.
-
-Furthermore the implementation of these attributes in most current browsers is internally inconsistent - text entry and selector values can override the max and min settings, and step values may not behave as you expect.
-
-By default (with no **default**, **max**, **min** or **step** attributes specified) only hours and minutes are displayed. The max, min and step values are specified in seconds whether or not seconds are actually displayed and returned in the value.
-
-If a **default** value is specified which includes seconds, then seconds will be available in the text display and popup selector, and the returned value will be as a string format HH:MM:SS.
-
-Attribute **step** can also affect whether seconds are displayed. If the value of step is less than 60 and is a factor of 60 (ie represents a whole number fraction of a minute), then seconds will be displayed. 
-
-In this case the step will affect the seconds value; not changing the minutes but wrapping around 60 seconds. For most browsers the up/down arrow keys will step the value. The step values will **not** be represented in the popup selector, and it will still be possible to enter an arbitary value as text, but using the arrow keys will force it to the next step value. 
-
-In the same way if the step value represents a whole number of minutes that is a factor of 60 (ie a whole number fraction of an hour) the step will be applied to the minutes. In this case if seconds are displayed (eg if the default value includes seconds) the the seconds text display will be greyed out and not selectable and the seconds dial will not be shown in the popup.
-
-The same considerations apply to step values that are a whole number of hours that are a factor of 24 (ie a whole number fraction of a day - 2,3,4,6,8, or 12 hours)
-
-The simplest solution to achieving the effect you might expect, or want, from max, min, and step settings, is to provide a javascript function called by `onchange="myfunc(this)"` in the field xml definition. This can enforce the behaviour you want by correcting any inconsistent values. Passing 'this' as a parameter will give you access to all the field attributes. 
-
+Seconds are shown when the value has seconds other than `:00`, or when **step** is less than 60. A **step** of a whole number of minutes or hours applies to the minutes or hours when the up and down arrow keys are used.
