@@ -141,20 +141,47 @@ $this->document()->getWebAssetManager()->useScript('com_example.validate-no-uppe
 
 4. In your form definition XML file specify the field to which this validation should be applied. 
 The class attribute "validate-noUppercase" should match the parameter to setHandler in step 1, after the prefix "validate-" is removed. 
-You can define a custom error message by specifying the data-validation-text attribute.
+You can define a custom error message by specifying the `validationtext` attribute (see [Custom error messages](#custom-error-messages) below).
 
 ```xml
 <field 
     name="message"
     type="text"
     class="validate-noUppercase"
-    data-validation-text="Error: No uppercase letters are allowed"
+    validationtext="COM_EXAMPLE_ERROR_NO_UPPERCASE"
     ... />
 ```
 
-Note that there is an issue with specifying a language constant for the data-validation-text;
-see [data-validation-text fix](https://github.com/joomla/joomla-cms/pull/48417).
-This pull request proposes using an attribute `validationtext=` (which can be set to a language constant),
-and then `data-validation-text` will be set to the translation of this language constant.
-
 **This applies to the client-side validation only! It has no effect on the server-side validation!**
+
+## Custom error messages
+
+When a field fails client-side validation, an error message is shown inside the field's label.
+By default this is a generic message such as "This value is not valid" or "Please fill in this field".
+
+You can replace it with your own message by adding the `validationtext` attribute to the field in your form definition XML file.
+This works for every standard field type, and for every kind of client-side validation described on this page:
+`required`, the `validate-...` classes, `pattern`, and your own custom validation routines.
+
+```xml
+<field 
+    name="telephone"
+    type="telephone"
+    required="true"
+    validationtext="COM_EXAMPLE_TELEPHONE_REQUIRED"
+    ... />
+```
+
+The value can be a language constant: Joomla translates it and outputs the result as the `data-validation-text` attribute of the HTML input element.
+The validate javascript reads this attribute when it marks the field as invalid.
+
+You can also set the `data-validation-text` attribute directly. This text is not translated.
+If a field has both attributes, then `data-validation-text` is used and `validationtext` is ignored.
+
+:::note
+
+Older Joomla versions only applied `validationtext` to fields of `type="text"`.
+For other field types it was ignored, and you had to use `data-validation-text` with a literal (untranslated) string.
+This was fixed in [PR 48417](https://github.com/joomla/joomla-cms/pull/48417).
+
+:::
