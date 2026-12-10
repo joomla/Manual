@@ -118,7 +118,7 @@ This has a structure of having a schema definition (for validation), name, versi
 }
 ```
 
-The `$schema` attribute is a schema definition file that allows you to validate your file using JSON Schema. Read [the official website](https://json-schema.org/understanding-json-schema/index.html) for more information on json schema validation works.
+The `$schema` attribute is a schema definition file that allows you to validate your file using JSON Schema. Read [the official website](https://json-schema.org/understanding-json-schema) for more information on json schema validation works.
 
 
 An explanation of the main assets fields is below

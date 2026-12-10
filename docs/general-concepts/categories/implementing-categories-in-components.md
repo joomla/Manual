@@ -211,7 +211,7 @@ class Category extends Categories
 }
 ```
 
-In this way the array of options for the [Categories API](https://manual.joomla.org/docs/using-core-functions/categories/using-categories-api) are defined. (You can pass these options as a parameter to the `createCategory()` call but you still have to provide your Category.php class file).
+In this way the array of options for the [Categories API](using-categories-api.md) are defined. (You can pass these options as a parameter to the `createCategory()` call but you still have to provide your Category.php class file).
 
 ## Multiple Categories Fields
 You can have multiple different types of categories associated with your component. For example, if you have a component com_product you can have 
