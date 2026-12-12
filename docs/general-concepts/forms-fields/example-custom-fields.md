@@ -63,7 +63,7 @@ If you want your custom field to display a list of options then you can extend `
 use Joomla\CMS\Form\Field\ListField;
 class Custom3Field extends ListField
 {
-    public function getOptions()
+    protected function getOptions()
     {
         $options  = array("BFS", "HND", "YYZ");
         $options = array_merge(parent::getOptions(), $options);
@@ -81,7 +81,7 @@ This enables your options to be grouped. For example, if you want to have airpor
 use Joomla\CMS\Form\Field\GroupedlistField;
 class Custom4Field extends GroupedlistField
 {
-    public function getGroups()
+    protected function getGroups()
     {
         $groups['Japan'] = array("HND");
         $groups['Canada'] = array("XXY", "ABC", "DEF");
