@@ -12,7 +12,7 @@ We change mod_hello to get the HelloHelper class via dependency injection.
 
 This step is quite long and complicated, but it's worth persevering as these principles are fundamental to Joomla and developing Joomla extensions.
 
-The source code is available at [mod_hello step 8](https://github.com/joomla/manual-examples/tree/main/module-tutorial/step8_service_provider). 
+The source code is available at [mod_hello step 8](https://github.com/joomla/manual-examples/tree/main/module-tutorial/step8_dependency_injection). 
 
 ## Extension and Dispatcher Classes
 
