@@ -354,11 +354,8 @@ class="validate-plusMinus180"
 data-validation-text="Error: Longitude must be between -180 and 180"
 ```
 
-The `data-validation-text` attribute holds a literal string, which is not translated.
-To use a language constant instead, set the `validationtext` attribute;
-see [Custom error messages](../../../general-concepts/forms/client-side-validation.md#custom-error-messages).
-Older Joomla versions only applied `validationtext` to fields of `type="text"`;
-this was fixed in [PR 48417](https://github.com/joomla/joomla-cms/pull/48417).
+Joomla has had an issue in that language constants weren't supported in the data-validation-text.
+You can check if your version of Joomla has [this fix for validation text](https://github.com/joomla/joomla-cms/pull/48417).
 
 ## XML Form Definitions
 
@@ -601,9 +598,9 @@ but then will send an empty value for that field to the server).
 
 ## Challenge
 
-Try changing the code to use language strings for the client-side validation error messages,
-by replacing the `data-validation-text` attributes with `validationtext` attributes set to language constants,
-and adding those constants to your language file.
+If your Joomla version includes the [data-validation-text fix](https://github.com/joomla/joomla-cms/pull/48417)
+then try changing the code to use language strings for the client-side validation error messages,
+by setting the `validationtext=` attribute, as proposed in that pull request.
 
 ## For Further Study
 
