@@ -22,12 +22,6 @@ in our case, for individual landmark records. This is managed wholly within the 
 Joomla components manage this by storing these configuration overrides as a JSON-encoded string 
 in a column of the component's own database table, and we'll follow that paradigm. 
 
-The work we have to do within the administrator back-end to manage these configuration overrides
-is really the same as what we had to do to implement the 'location' data - 
-we're just defining fields whose values get stored as JSON-encoded strings in a database column.
-However, as we shall see, for the configuration data it's important that the component configuration parameter
-and the individual record override have the same 'name' attribute. 
-
 In this step we set up 
 
 - a default map zoom value which is set in component configuration
@@ -41,6 +35,8 @@ Implementing Configuration parameters
 Install script
 
 Database quoting and prepared statements
+
+Field Groups
 
 ## Component Config
 
@@ -82,9 +78,11 @@ The filename and the path name are important, to enable com_config to find it.
 </config>
 ```
 
-Outermost `<fieldset>` elements map to the tabs of the component's configuration parameters.
-Any inner `<fieldset>` elements map to regions within each tab where related parameters can be grouped together.
-The `name` attribute of the `<fieldset>` element doesn't matter.
+Outermost `<fieldset>` elements map to the tabs of the component's configuration parameters,
+so this is the Display tab shown in blue in the screenshot below.
+
+Any inner `<fieldset>` elements (we don't have any) map to regions within each tab where related parameters can be grouped together.
+(For an example see the configuration for Articles, Integration tab.)
 
 ### Language Strings
 
@@ -243,7 +241,7 @@ there are two forms of the script file, and in this step we use the second:
 
 Unlike the SQL update files, which run only on a single install and then never again,
 the install script is run every time the component is installed/updated.
-When this is performed, the script run the setDefaultConfig function, 
+When this is performed, our script below runs the setDefaultConfig function, 
 and we have to take care not to change any existing configuration which an administrator may have set. 
 
 ```php title="com_example/script.php"
@@ -278,6 +276,7 @@ return new class () implements ServiceProviderInterface {
 
         public function install(InstallerAdapter $parent): bool
         {
+          $this->setDefaultConfig($this->db);
           $this->app->enqueueMessage('Successfully installed.');
 
           return true;
@@ -293,7 +292,6 @@ return new class () implements ServiceProviderInterface {
 
         public function uninstall(InstallerAdapter $parent): bool
         {
-          $this->setDefaultConfig($this->db);
           $this->app->enqueueMessage('Successfully uninstalled.');
 
           return true;
@@ -389,11 +387,12 @@ If you use this second approach then you need to ensure that your component para
 
 To implement an override of the zoom level at the individual landmark record level we do the following:
 
-- add a 'params' field to the `#__example_landmarks` table and populate initially with an empty JSON string
+- add a 'params' field to the `#__example_landmarks` table. 
+This will hold the value of the zoom level for a particular landmark within a JSON string.
+The JSON string may also hold other similar parameters in the future.
+We populate it initially with an empty JSON string.
 
 - provide administrator functionality to manage the zoom level within the params
-
-The implementation is very similar to what was done to implement the 'location' field in [step 15](./step15-map.md).
 
 ### Database Changes
 
@@ -404,17 +403,18 @@ CREATE TABLE IF NOT EXISTS `#__example_landmarks` (
     `description` TEXT      NOT NULL,
     `published` TINYINT(4)  NOT NULL DEFAULT 1,
     `picture`   TEXT        NOT NULL,
-    `location`  TEXT        NOT NULL,
+    `latitude`  FLOAT       NOT NULL DEFAULT 0.0,
+    `longitude` FLOAT       NOT NULL DEFAULT 0.0,
   /* highlight-next-line */
     `params`    TEXT        NOT NULL,
     PRIMARY KEY (`id`)
 );
 
-  /* highlight-start */
-INSERT INTO `#__example_landmarks` (`title`, `description`, `published`, `picture`, `location`, `params`) VALUES
-('The Eiffel Tower', '', 1, '', '{"lat":"48.858222","long":"2.2945"}', '{}'),
-('The Giant\'s Causeway', '', 1, '', '{"lat":"55.240833","long":"-6.511667"}', '{}');
-  /* highlight-end */
+/* highlight-start */
+INSERT INTO `#__example_landmarks` (`title`, `description`, `published`, `picture`, `latitude`, `longitude`, `params`) VALUES
+('The Eiffel Tower', '', 1, '', 48.858222, 2.2945, '{}'),
+('The Giant\'s Causeway', '', 1, '', 55.240833, -6.511667, '{}');
+/* highlight-end */
 ```
 
 The new SQL update file:
@@ -435,7 +435,7 @@ We include it within an existing fieldset which is already output in the tmpl fi
 
 - include the `params` field within the list of arrays to be JSON-encoded before writing to the database
 
-The 2 additional language constants (for the zoom field) were included above.
+The 2 additional language constants (for the zoom field label and description) were included above.
 
 ```xml title="administrator/components/com_example/forms/landmark.xml"
 <?xml version="1.0" encoding="utf-8"?>
@@ -473,20 +473,20 @@ The 2 additional language constants (for the zoom field) were included above.
                 description="COM_EXAMPLE_LANDMARK_PICTURE_DESC"
                 type="accessiblemedia"
                 />
-        <fields name="location">
-            <field
-                name="lat"
+        <field
+                name="latitude"
                 label="COM_EXAMPLE_LANDMARK_LATITUDE_LABEL"
                 description="COM_EXAMPLE_LANDMARK_LATITUDE_DESC"
                 type="number"
+                required="true"
                 />
-            <field
-                name="long"
+        <field
+                name="longitude"
                 label="COM_EXAMPLE_LANDMARK_LONGITUDE_LABEL"
                 description="COM_EXAMPLE_LANDMARK_LONGITUDE_DESC"
                 type="number"
+                required="true"
                 />
-        </fields>
   <!-- highlight-start -->
         <fields name="params">
             <field 
@@ -513,6 +513,15 @@ The 2 additional language constants (for the zoom field) were included above.
 </form>
 ```
 
+As you can see, we've put the zoom `<field>` element within a field group `<fields>` which has name="params".
+As described in [Field Groups](../../../general-concepts/forms/manipulating-forms.md#field-groups) 
+the effect of the `<fields>` tag is that the data sent to the server in the HTTP POST is of the form:
+
+jform`[params][zoom]`
+
+This is like the accessiblemedia field from the tutorial [step 14 Image](./step14-image.md), 
+and to get the data written to the database as a JSON string we just have to adopt the same solution as before:
+
 ```php title="administrator/components/com_example/src/Table/LandmarkTable.php"
 <?php
 namespace My\Component\Example\Administrator\Table;
@@ -525,7 +534,7 @@ use Joomla\Database\DatabaseInterface;
 class LandmarkTable extends Table
 {
   // highlight-next-line
-    protected $_jsonEncode = ['picture', 'location', 'params'];
+    protected $_jsonEncode = ['picture', 'params'];
     
     public function __construct(DatabaseInterface $db)
     {
@@ -533,6 +542,28 @@ class LandmarkTable extends Table
     }
 }
 ```
+
+Note again that Joomla handles these POST updates seamlessly
+because we set the `name` attribute of the `<fields>` element to be the same as the name of the database column, namely 'params'.
+
+We don't need to do anything extra to get the new fields rendered on the edit form,
+because the `<fields>` element is within the `<fieldset name="details">` element, 
+so it will get rendered when the fieldset is output in the tmpl file:
+
+```php
+<?php echo $this->form->renderFieldset('details');  ?>
+```
+
+When an administrator edits a landmark, then we need to get the data out of the database and into the form for editing, 
+and this is done within the LandmarkModel::loadFormData() function.
+Here we need to unpack the params JSON string to get the individual fields to edit. 
+However, the function `$this->getItem()` which we use (and is found in the Joomla MVC AdminModel) 
+checks specifically for a field called params, and if it is present, then converts the JSON string to an array,
+matching the params array that is sent in the HTTP POST.
+
+So we don't need to provide any extra code here. 
+But note that this works only because we called our field 'params'. 
+For field groups with a different name we would need to convert the JSON string to an array within the loadFormData() function.
 
 ## Front-end Changes
 
@@ -610,17 +641,10 @@ $zoom = $zoom ?? 10;  // we shouldn't really need this!
 
 $this->document->getWebAssetManager()->usePreset("com_example.map");
 
-// Prepare the location data for sending to the JavaScript code
-if ($this->data->location) {
-    $location = json_decode($this->data->location);
-    $lat = $location->lat ?? "";
-    $long = $location->long ?? "";
-    $locationDefined = (strlen($lat) > 0) && (strlen($long) > 0);
-} else {
-    $lat = '0';
-    $long = '0';
-    $locationDefined = false;
-}
+// Prepare the location data for sending to the JavaScript code - assume location of [0,0] means it's not set
+$lat = floatval($this->data->latitude);
+$long = floatval($this->data->longitude);
+$locationDefined = ($this->data->latitude !== 0.0 || $this->data->longitude !== 0.0);
 
 // Pass the language constant and location data down to JS
 Text::script('COM_EXAMPLE_LANDMARK_LOCATION_NOT_DEFINED');
