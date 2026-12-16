@@ -11,8 +11,18 @@ Custom Fields events are triggered by the Joomla Custom Fields functionality (co
 They allow a plugin to provide new types of custom field, to define how a custom field appears in the edit form of an item,
 and to define or change the HTML which is output when the value of a custom field is displayed.
 
+So you can use this functionality to implement a custom field type, for example, a "rating" field,
+and then this rating field type can be used as a custom field for Articles, Contacts, etc.
+
 Joomla imports the plugins in the `fields` group before dispatching these events,
 so to capture them you should develop a plugin of type `fields`.
+
+Your plugin should then subscribe to the types of events below, which are dispatched variously during the following circumstances:
+
+1. Whenever an administrator defines a custom field - for example, by selecting Content / Fields / New
+to define a custom field which is added to the set of fields associated with an Article
+2. Whenever an administrator (or a front-end user) provides a value for the custom field, when editing the article (or contact, etc)
+3. Whenever the (article) custom field value is output - usually on the site front-end
 
 For background on obtaining arguments and returning results see [Plugin Methods and Arguments](../methods-and-arguments.md).
 
@@ -25,18 +35,31 @@ and the core plugins all extend `Joomla\Component\Fields\Administrator\Plugin\Fi
 (in administrator/components/com_fields/src/Plugin/FieldsPlugin.php).
 This class subscribes to the `onCustomFieldsGetTypes`, `onCustomFieldsPrepareDom` and `onCustomFieldsPrepareField` events
 (and also to [onContentPrepareForm](./content.md#oncontentprepareform)),
-and it provides a default implementation of each of them:
+and it provides a default implementation of each of them.
 
-- **onCustomFieldsGetTypes** - each PHP file in the plugin's tmpl folder defines a field type with that name,
+So each plugin which defines a custom field type must subscribe to and handle each of the following events
+(although **onContentPrepareForm** is only needed if the field type has its own options).
+It can either implement its own code, or it can follow the example of the core custom field types
+and inherit from `Joomla\Component\Fields\Administrator\Plugin\FieldsPlugin`.
+In the latter case the plugin needs to define certain files within its plugin directory.
+
+- **onCustomFieldsGetTypes** - each plugin registers its custom field type (or types) by returning the data described [below](#oncustomfieldsgettypes).
+The default `FieldsPlugin` implementation responds to this event based on the presence of certain files in the plugin's directory,
+for example the presence of a PHP file in the plugin's tmpl folder defines a field type with that name,
 eg plugins/fields/color/tmpl/color.php defines the type `color`.
-- **onContentPrepareForm** - when an administrator edits a custom field of one of these types,
-the plugin's `params/<type>.xml` file is added to the field edit form, to allow the field's options to be set.
-- **onCustomFieldsPrepareDom** - a `<field>` element is added to the item's edit form,
-with `type` set to the field type and with the options of the custom field as attributes.
-So the field type must also be the name of a form field which Joomla can find:
+- **onContentPrepareForm** - when an administrator defines a custom field of one of these types,
+then the response to this event should add in any fields required to capture options associated with this field type.
+For example, if an administrator defines a calendar field as a custom field for Articles, then the response adds in a "showtime" radio field,
+which allows the administrator to define whether the field should capture the time as well as the date, for each article.
+In the default `FieldsPlugin` implementation the plugin's `params/<type>.xml` file (if it exists) is added to the field edit form,
+to allow the field's options to be set.
+- **onCustomFieldsPrepareDom** - (when an item such as an article is edited) - a `<field>` element is added to the item's edit form.
+In the default `FieldsPlugin` implementation the element has `type` set to the field type and the options of the custom field as attributes,
+so the field type must also be the name of a form field which Joomla can find:
 either one of the standard form fields (the core plugins all use these, eg the Fields - Color plugin uses the `color` form field),
 or a [custom form field](../../../general-concepts/forms-fields/custom-fields-overview.md) which your plugin provides.
-- **onCustomFieldsPrepareField** - the plugin's `tmpl/<type>.php` layout file is run to obtain the HTML for the field value.
+- **onCustomFieldsPrepareField** - (on outputting the field, usually on the site front-end) - in the default `FieldsPlugin` implementation
+the plugin's `tmpl/<type>.php` layout file is run to obtain the HTML for the field value.
 Within the layout `$field` is the custom field, `$fieldParams` is a `Registry` containing the merged plugin and field options,
 and `$context` and `$item` are as described in [onCustomFieldsPrepareField](#oncustomfieldspreparefield).
 Templates can override the layout by placing a file in `templates/<template>/html/plg_fields_<plugin name>/<type>.php`.
