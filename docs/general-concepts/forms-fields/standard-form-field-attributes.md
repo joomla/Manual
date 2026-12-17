@@ -127,6 +127,25 @@ This is used to define the server-side validation to be applied; see the section
 
 That section also describes how you can define your own custom validation rules, and an example of a custom rule is shown in the `com_exampleform` component available at [Exampleform component](https://github.com/joomla/manual-examples/tree/main/component-exampleform).
 
+## validationtext
+
+This defines the error message which is shown when the field fails [client-side validation](../forms/client-side-validation.md#custom-error-messages).
+You can set it to a language constant, which is translated before it is sent to the browser:
+
+```xml
+<field
+    name="email"
+    type="email"
+    validate="email"
+    validationtext="COM_EXAMPLE_EMAIL_INVALID"
+    ... />
+```
+
+The translated text is output as the `data-validation-text` attribute of the HTML input element, for every standard field type.
+If you also set a `data-validation-text` attribute on the field, then that attribute is used and `validationtext` is ignored.
+
+**This applies to the client-side validation only! It has no effect on the server-side validation!**
+
 ## value
 
 This defines the default value of a field, and is shown as the HTML value in the field unless the `loadFormData` callback results in this field value being set. So for example if the form is being re-presented because a field has an invalid entry, then any previous field value entered by the user will be set as the HTML field value, rather than what is defined in the `value=` attribute of the form XML file. 
