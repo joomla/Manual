@@ -5,14 +5,14 @@ title: Step 15 JavaScript Map
 
 ## Introduction
 
-In this step we add a field to hold the location (latitude/longitude aka lat/long) of the landmark,
+In this step we add fields to hold the location latitude/longitude (aka lat/long) of the landmark,
 and using JavaScript we display this location on a map.
 
 ![Display of the landmark location on a map](./_assets/step15-map.jpg)
 
 The code is available at [com_example step 15](https://github.com/joomla/manual-examples/tree/main/component-tutorial/step15_map).
 
-you can use a variety of solutions for the map tiles and the JavaScript library code.
+You can use a variety of solutions for the map tiles and the JavaScript library code.
 In this step we use [leaflet](https://leafletjs.com/), which is a popular open source JavaScript library for drawing maps,
 and use the map tiles from [OpenStreetMap](https://www.openstreetmap.org/).
 
@@ -28,13 +28,11 @@ Passing language constants to the JavaScript code
 
 Front-end language constants
 
-Field Groups
-
 ## Approach
 
-We define a database column to hold the location, which will contain the location lat and long as a JSON-encoded field.
+We define database columns to hold the location latitude and longitude values.
 
-On the back-end we'll add a field to the landmark edit form to enable an administrator to define the location.
+On the back-end we'll add fields to the landmark edit form to enable an administrator to define the location.
 
 We'll also add the location to the admin landmarks view.
 
@@ -53,15 +51,17 @@ CREATE TABLE IF NOT EXISTS `#__example_landmarks` (
     `description` TEXT      NOT NULL,
     `published` TINYINT(4)  NOT NULL DEFAULT 1,
     `picture`   TEXT        NOT NULL,
-  /* highlight-next-line */
-    `location`  TEXT        NOT NULL,
+  /* highlight-start */
+    `latitude`  FLOAT       NOT NULL DEFAULT 0.0,
+    `longitude` FLOAT       NOT NULL DEFAULT 0.0,
+  /* highlight-end */
     PRIMARY KEY (`id`)
 );
 
 /* highlight-start */
-INSERT INTO `#__example_landmarks` (`title`, `description`, `published`, `picture`, `location`) VALUES
-('The Eiffel Tower', '', 1, '', '{"lat":"48.858222","long":"2.2945"}'),
-('The Giant\'s Causeway', '', 1, '', '{"lat":"55.240833","long":"-6.511667"}');
+INSERT INTO `#__example_landmarks` (`title`, `description`, `published`, `picture`, `latitude`, `longitude`) VALUES
+('The Eiffel Tower', '', 1, '', 48.858222, 2.2945),
+('The Giant\'s Causeway', '', 1, '', 55.240833, -6.511667);
 /* highlight-end */
 ```
 
@@ -69,12 +69,13 @@ The new SQL update file:
 
 ```sql title="com_example/administrator/components/com_example/sql/updates/mysql/0.15.0.sql"
 ALTER TABLE `#__example_landmarks` 
-ADD COLUMN `location` TEXT NOT NULL;
+ADD COLUMN `latitude` FLOAT NOT NULL DEFAULT 0.0,
+ADD COLUMN `longitude` FLOAT NOT NULL DEFAULT 0.0;
 UPDATE `#__example_landmarks` 
-SET `location` = '{"lat":"48.858222","long":"2.2945"}'
+SET `latitude` = 48.858222,`longitude` = 2.2945
 WHERE `title` = 'The Eiffel Tower';
 UPDATE `#__example_landmarks` 
-SET `location` = '{"lat":"55.240833","long":"-6.511667"}'
+SET `latitude` = 55.240833,`longitude` = -6.511667
 WHERE `title` = 'The Giant\'s Causeway';
 ```
 
@@ -121,20 +122,20 @@ Here's the updated XML definition of the edit form:
                 type="accessiblemedia"
                 />
     <!-- highlight-start -->
-        <fields name="location">
-            <field
-                name="lat"
+        <field
+                name="latitude"
                 label="COM_EXAMPLE_LANDMARK_LATITUDE_LABEL"
                 description="COM_EXAMPLE_LANDMARK_LATITUDE_DESC"
                 type="number"
+                required="true"
                 />
-            <field
-                name="long"
+        <field
+                name="longitude"
                 label="COM_EXAMPLE_LANDMARK_LONGITUDE_LABEL"
                 description="COM_EXAMPLE_LANDMARK_LONGITUDE_DESC"
                 type="number"
+                required="true"
                 />
-        </fields>
     <!-- highlight-end -->
         <field
                 name="id"
@@ -149,7 +150,7 @@ Here's the updated XML definition of the edit form:
 ```
 
 As you can see we've added two `<field>` elements of type="number",
-and enclosed them within a field group `<fields>`.
+and enclosed them within the "details" `<fieldset>`.
 
 :::warning
   The "number" type field is implemented by an HTML `<input type="number">`, and this is implemented differently on different browsers. 
@@ -158,67 +159,16 @@ and enclosed them within a field group `<fields>`.
   but we'll address this when we look at validation. 
 :::
 
-As described in [Field Groups](../../../general-concepts/forms/manipulating-forms.md#field-groups)
-the effect of the `<fields>` tag is that the data sent to the server in the HTTP POST is of the form:
-
-```
-jform[location][lat]
-jform[location][long]
-```
-
-This is like the accessiblemedia field from the previous tutorial step, 
-and to get the data written to the database we just have to adopt the same solution as before:
-
-```php title="administrator/components/com_example/src/Table/LandmarkTable.php"
-<?php
-namespace My\Component\Example\Administrator\Table;
- 
-\defined('_JEXEC') or die;
-
-use Joomla\CMS\Table\Table;
-use Joomla\Database\DatabaseInterface;
-
-class LandmarkTable extends Table
-{
-  // highlight-next-line
-    protected $_jsonEncode = ['picture', 'location'];
-    
-    public function __construct(DatabaseInterface $db)
-    {
-        parent::__construct('#__example_landmarks', 'id', $db);
-    }
-}
-```
-
 Note again that Joomla handles these POST updates seamlessly
-because we set the `name` attribute of the `<fields>` element to be the same as the name of the database column, namely 'location'.
+because we set the `name` attribute of the `<field>` elements to be the same as the name of the database columns, 
+namely 'latitude' and 'longitude'.
 
 We don't need to do anything extra to get the new fields rendered on the edit form,
-because the `<fields>` element is within the `<fieldset name="details">` element, 
-so it will get rendered when the fieldset is output in the tmpl file:
+because the `<field>` elements are within the `<fieldset name="details">` element, 
+so they will get rendered when the fieldset is output in the tmpl file:
 
 ```php
 <?php echo $this->form->renderFieldset('details');  ?>
-```
-
-However, we need a small change to the LandmarkModel related to prefilling the form data with data from the database.
-For the location data we need to perform a json_decode within the loadFormData function to get it into the right format for display:
-
-```php title="administrator/components/com_example/src/Model/LandmarkModel.php::loadFormData"
-    protected function loadFormData()  // the callback function which is called if $loadData was true
-    {
-        // Check the session for previously entered form data.
-        $data = Factory::getApplication()->getUserState('com_example.edit.landmark.data', array());
-
-        if (empty($data))
-        {
-            $data = $this->getItem();
-      // highlight-next-line
-            $data->location = $data->location ? json_decode($data->location) : null;  
-        }
-
-        return $data;
-    }
 ```
 
 ### Administrator Landmarks Form
@@ -226,9 +176,10 @@ For the location data we need to perform a json_decode within the loadFormData f
 To get the location displayed on the administrator landmarks form we need to do the following:
 
 - we create a new column in the HTML `<table>` for the location. 
-This will mean a new header (which we'll make a sortable header), and data output in the rows in the form `[lat, long]`
+This will mean a new header (which we'll make a sortable header - but the sorting will be on the latitude only),
+and data output in the rows in the form `[lat, long]`
 
-- to make the location header sortable, we add the 'location' field into the Model constructor config as a permitted field for sorting
+- to make the location header sortable on latitude, we add the 'latitude' field into the Model constructor config as a permitted field for sorting
 
 - we change the Model database query to include the location information
 
@@ -268,7 +219,7 @@ $listDirn  = $this->escape($this->state->get('list.direction'));
                 </th>
     <!-- highlight-start -->
                 <th scope="col" class="w-10 text-center">
-                    <?php echo HTMLHelper::_('searchtools.sort', 'COM_EXAMPLE_LANDMARKS_LOCATION', 'location', $listDirn, $listOrder); ?>
+                    <?php echo HTMLHelper::_('searchtools.sort', 'COM_EXAMPLE_LANDMARKS_LOCATION', 'latitude', $listDirn, $listOrder); ?>
                 </th>
     <!-- highlight-end -->
                 <th scope="col" class="w-1 text-center">
@@ -294,17 +245,9 @@ $listDirn  = $this->escape($this->state->get('list.direction'));
     <!-- highlight-start -->
                         <td class="text-center">
                             <?php
-                                if ($item->location) 
-                                {
-                                    $location = json_decode($item->location);
-                                    $lat = floatval($location->lat);
-                                    $long = floatval($location->long);
-                                    echo "[{$lat}, {$long}]";
-                                }
-                                else
-                                {
-                                    echo "";
-                                }
+                                $lat = floatval($item->latitude);
+                                $long = floatval($item->longitude);
+                                echo "[{$lat}, {$long}]";
                             ?>
                         </td>
     <!-- highlight-end -->
@@ -356,7 +299,7 @@ class LandmarksModel extends ListModel
                 'title',
                 'published',
           // highlight-next-line
-                'location',
+                'latitude',
             ];
         }
         parent::__construct($config, $factory);
@@ -368,7 +311,7 @@ class LandmarksModel extends ListModel
         $query = $db->getQuery(true);
 
       // highlight-next-line
-        $query->select('id, title, published, location')
+        $query->select('id, title, published, latitude, longitude')
             ->from($db->quoteName('#__example_landmarks'));
 
         // Filtering - by search string
@@ -422,8 +365,8 @@ Here's the updated "fullordering" field within the filter fields XML definition:
             <option value="title ASC">COM_EXAMPLE_LANDMARK_TITLE_ASCENDING</option>
             <option value="title DESC">COM_EXAMPLE_LANDMARK_TITLE_DESCENDING</option>
     <!-- highlight-start -->
-            <option value="location ASC">COM_EXAMPLE_LANDMARK_LOCATION_ASCENDING</option>
-            <option value="location DESC">COM_EXAMPLE_LANDMARK_LOCATION_DESCENDING</option>
+            <option value="latitude ASC">COM_EXAMPLE_LANDMARK_LOCATION_ASCENDING</option>
+            <option value="latitude DESC">COM_EXAMPLE_LANDMARK_LOCATION_DESCENDING</option>
     <!-- highlight-end -->
             <option value="id ASC">JGRID_HEADING_ID_ASC</option>
             <option value="id DESC">JGRID_HEADING_ID_DESC</option>
@@ -493,17 +436,10 @@ use Joomla\CMS\Language\Text;
 
 $this->document->getWebAssetManager()->usePreset("com_example.map");
 
-// Prepare the location data for sending to the JavaScript code
-if ($this->data->location) {
-    $location = json_decode($this->data->location);
-    $lat = $location->lat;
-    $long = $location->long;
-    $locationDefined = true;
-} else {
-    $lat = '0';
-    $long = '0';
-    $locationDefined = false;
-}
+// Prepare the location data for sending to the JavaScript code - assume location of [0,0] means it's not set
+$lat = floatval($this->data->latitude);
+$long = floatval($this->data->longitude);
+$locationDefined = ($this->data->latitude !== 0.0 || $this->data->longitude !== 0.0);
 
 // Pass the language constant and location data down to JS
 Text::script('COM_EXAMPLE_LANDMARK_LOCATION_NOT_DEFINED');
@@ -795,7 +731,7 @@ As well as updating the version number we need to include the media and front-en
 
 Once you have install the updated version you can use your browser's devtools to view:
 
-- the form of the location parameters sent in the HTTP POST when the landmark edit form is submitted
+- the form of the location latitude and longitude sent in the HTTP POST when the landmark edit form is submitted
 
 - the form of the `<script>` and CSS `<link>` elements in the HTML head.
 Note that the URLs of our js and css files have got the asset version number included as a parameter (ie after the question mark).
@@ -808,8 +744,7 @@ This forces the browser to request the new file rather than using a cached copy.
 
 ### importmap
 
-This requires you to be running a version of Joomla at least 5.0,
-(and the [documentation for importmap](../../../general-concepts/web-asset-manager.md#working-with-esm-importmap) in this manual is only in version 5.0 and above).
+This requires you to be running a version of Joomla at least 5.0.
 
 The [Leaflet Quick Start Guide](https://leafletjs.com/examples/quick-start/) suggests using an importmap.
 

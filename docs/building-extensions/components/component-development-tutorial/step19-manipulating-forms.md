@@ -110,7 +110,6 @@ class LandmarkModel extends AdminModel
         if (empty($data))
         {
             $data = $this->getItem();
-            $data->location = $data->location ? json_decode($data->location) : null;  
         }
 
         return $data;
