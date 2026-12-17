@@ -124,7 +124,7 @@ allows you to include a section of an XML form definition, containing some subsi
 With a subform field, Joomla ensures that the filter and validation rules of the constituent fields of the subform get executed.
 You can examine the code of the accessiblemedia field to see what filters and validation rules are applied.
 
-**lat**, **long**
+**latitude**, **longitude**
 
 These fields currently have no filter and no validation, and we need to apply both.
 The type="number" will be passed to the browser as `<input type="number">`,
@@ -403,38 +403,40 @@ Here are the updated files:
                 description="COM_EXAMPLE_LANDMARK_PICTURE_DESC"
                 type="accessiblemedia"
                 />
-        <fields name="location">
-            <field
-                name="lat"
+        <field
+                name="latitude"
                 label="COM_EXAMPLE_LANDMARK_LATITUDE_LABEL"
                 description="COM_EXAMPLE_LANDMARK_LATITUDE_DESC"
                 type="number"
+                required="true"
   <!-- highlight-start -->
                 filter="float"
                 validate="number"
                 min="-90"
                 max="90"
+                default="0"
                 message="COM_EXAMPLE_INVALID_LATITUDE"
                 class="validate-plusMinus90"
                 data-validation-text="Error: Latitude must be between -90 and 90"
   <!-- highlight-end -->
                 />
-            <field
-                name="long"
+        <field
+                name="longitude"
                 label="COM_EXAMPLE_LANDMARK_LONGITUDE_LABEL"
                 description="COM_EXAMPLE_LANDMARK_LONGITUDE_DESC"
                 type="number"
+                required="true"
   <!-- highlight-start -->
                 filter="float"
                 validate="number"
                 min="-180"
                 max="180"
+                default="0"
                 message="COM_EXAMPLE_INVALID_LONGITUDE"
                 class="validate-plusMinus180"
                 data-validation-text="Error: Longitude must be between -180 and 180"
   <!-- highlight-end -->
                 />
-        </fields>
         <fields name="params">
             <field 
                 name="zoom"
@@ -588,10 +590,9 @@ Some things to try - using the code of the previous step, and then the code of t
 
 - set a title longer than 40 characters
 
-- Add letters after the lat/long number - using step 16 code without the filter these letters will get stored in the database,
-while step 17 code will filter them out.
+- set lat/long values outside their permitted range
 
-- Set a zoom value outside the range 0 to 20.
+- set a zoom value outside the range 0 to 20.
 
 (If you're using Firefox, then remember that it will let you enter letters into a `<input type="number>` field,
 but then will send an empty value for that field to the server).
