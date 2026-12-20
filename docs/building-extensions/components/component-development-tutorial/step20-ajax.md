@@ -290,8 +290,6 @@ class AjaxController extends BaseController
         } catch (\Exception $e) {
             echo new JsonResponse($e);
         }
-
-        $this->app->close();
     }
 }
 ```
@@ -315,9 +313,6 @@ You can find relevant documentation in [Ajax and JsonResponse](../../../general-
 and if an exception occurs then it is handled also by JsonResponse.
 The JsonResponse constructor examines the type of the first parameter passed in 
 to determine how to construct the Ajax response. 
-
-1. You can close the Joomla application with `$this->app->close()` if you wish, and this saves processing time,
-although it doesn't cause a problem with the response if you omit this line. 
 
 ## Updated Landmark Model
 
