@@ -258,7 +258,7 @@ specifically in this plugin's [child container](../../general-concepts/dependenc
 The entry is then read from the DIC, and this results in running the `function (Container $container) { ... }`,
 which instantiates the plugin.
 
-### Lazy Objects
+### Lazy Objects <Since version="6.1" />
 
 Since version 8.4 PHP supports the concept of [lazy objects](https://www.php.net/manual/en/language.oop5.lazy-objects.php),
 where the object is instantiated only whenever one of its properties is accessed.
