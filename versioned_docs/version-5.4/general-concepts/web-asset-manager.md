@@ -565,7 +565,7 @@ Will produce:
 A named inline asset may be a dependency to another inline asset, however it is not recommended to use an inline asset as dependency to non-inline asset. This will work, but this behavior may change in the future. It's recommended to use "position" instead.
 :::
 
-## Working with ESM importmap
+## Working with ESM importmap <Since version="5.0" />
 WebAssetManager allows to define [importmap](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/script/type/importmap) for your ES modules.
 The `script` asset with option `"importmap": true` will be added to `importmap`. Other option available:
 - `importmap` boolean, whether the element should be added to `importmap`;
