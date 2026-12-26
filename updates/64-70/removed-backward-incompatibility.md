@@ -398,6 +398,33 @@ BannerHelper::isImage($url);
 MediaHelper::isImage(HTMLHelper::cleanImageURL($url));
 ```
 
+## Removed deprecated code from `UsersHelper` and the tags `RouteHelper`
+- PR: https://github.com/joomla/joomla-cms/pull/45858
+- Files:
+  - /administrator/components/com_users/src/Helper/UsersHelper.php
+  - /components/com_tags/src/Helper/RouteHelper.php
+- Description: Several deprecated methods and a property have been removed from the helper classes of `com_users` and `com_tags`. The core doesn't use them anymore.
+  - `UsersHelper::$actions` has been removed without replacement.
+  - `UsersHelper::getStateOptions()`, `UsersHelper::getActiveOptions()` and `UsersHelper::getRangeOptions()` have been removed. Use the form fields `userstate`, `useractive` and `registrationdaterange` instead, which provide the same options.
+  - `UsersHelper::getTwoFactorMethods()` has been removed without replacement. It only returned an empty array since the introduction of multi-factor authentication in Joomla 4.2.
+  - `UsersHelper::validateSection()` and `UsersHelper::getContexts()` have been removed. Use the respective methods of the users component instead.
+  - `RouteHelper::getTagRoute()` and `RouteHelper::getTagsRoute()` of `com_tags` have been removed. Use `RouteHelper::getComponentTagRoute()` and `RouteHelper::getComponentTagsRoute()` instead.
+```php
+// Old:
+$options  = UsersHelper::getStateOptions();
+$section  = UsersHelper::validateSection($section);
+$contexts = UsersHelper::getContexts();
+$tagLink  = RouteHelper::getTagRoute($id);
+$tagsLink = RouteHelper::getTagsRoute();
+
+// New:
+// In your form XML: <field name="state" type="userstate" />
+$section  = Factory::getApplication()->bootComponent('com_users')->validateSection($section);
+$contexts = Factory::getApplication()->bootComponent('com_users')->getContexts();
+$tagLink  = RouteHelper::getComponentTagRoute($id);
+$tagsLink = RouteHelper::getComponentTagsRoute();
+```
+
 ## Removed deprecated code in the application classes
 - PR: https://github.com/joomla/joomla-cms/pull/45866
 - Files:
