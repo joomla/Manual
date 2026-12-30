@@ -8,7 +8,7 @@ title: Step 20 Ajax
 In this step we develop a search button to find what landmarks are within the bounds of the map,
 and we implement the search using an Ajax call to the server.
 
-The code is available at [com_example step 20](https://github.com/joomla/manual-examples/tree/main/component-tutorial/step18_ajax).
+The code is available at [com_example step 20](https://github.com/joomla/manual-examples/tree/main/component-tutorial/step20_ajax).
 
 ## Learning Points
 
