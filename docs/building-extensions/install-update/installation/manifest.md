@@ -397,6 +397,61 @@ In this case Joomla does the following:
 It's quite often the case that administrators will skip versions of extensions, 
 so upgrading from, say, version 1.4 to 1.7 there may be several SQL update files to execute.
 
+### Writing update SQL which Joomla can check
+
+Your SQL update files are used twice:
+
+- when your extension is updated, Joomla runs the files which are newer than the stored schema version
+
+- when an administrator opens System / Maintenance / Database, Joomla reads **all** of the update files again, 
+and compares each statement with the tables in the database.
+
+The second step understands only a subset of SQL. If it misreads a statement then the administrator sees a problem reported for your extension, 
+even though the update ran correctly and the table is right. "Update Structure" does not clear it.
+
+For MySQL and MariaDB, write each change as one of these statements:
+
+```sql
+ALTER TABLE `#__example` ADD COLUMN `colour` varchar(50) NOT NULL DEFAULT '';
+ALTER TABLE `#__example` MODIFY `colour` varchar(100) NOT NULL DEFAULT '';
+ALTER TABLE `#__example` CHANGE `colour` `shade` varchar(100) NOT NULL DEFAULT '';
+ALTER TABLE `#__example` DROP COLUMN `shade`;
+ALTER TABLE `#__example` ADD INDEX `idx_state` (`state`);
+```
+
+and avoid these forms:
+
+| Avoid | Because | Write instead |
+|---|---|---|
+| `MODIFY COLUMN`, `CHANGE COLUMN` | `COLUMN` is taken as the name of the column, and a problem is reported | `MODIFY`, `CHANGE` |
+| `ADD` without `COLUMN` | the statement isn't checked | `ADD COLUMN` |
+| several changes in one `ALTER TABLE` | they aren't all checked, and with `CHANGE` the check can fail with an error | one statement for each change |
+| `IF EXISTS` or `IF NOT EXISTS` for a column or an index | MySQL refuses the statement, so the update fails; on MariaDB a problem can be reported | `/** CAN FAIL **/`, see below |
+| `DEFAULT CURRENT_TIMESTAMP` | expressions aren't supported as default values, and a problem is reported | set the value in your code |
+| a line break straight after the table name | the words on both sides are joined, and the statement isn't checked | put a space before the line break |
+
+If a later file changes the same column or index again, then the statement in the older file no longer matches the table, and a problem is reported. 
+Joomla itself comments out the older statement when this happens.
+
+#### Statements which are allowed to fail
+
+If a statement may already have been applied, for example because a column was added by an earlier release, 
+then put the marker `/** CAN FAIL **/` directly before the semicolon:
+
+```sql
+ALTER TABLE `#__example` ADD COLUMN `colour` varchar(50) NOT NULL DEFAULT '' /** CAN FAIL **/;
+```
+
+Joomla then carries on with the next statement if this one fails. There must be no space between the marker and the semicolon, 
+otherwise the marker isn't recognised.
+
+:::tip
+
+Before you release an update, install it over the previous version on a test site, 
+then open System / Maintenance / Database and check that no problem is shown for your extension.
+
+:::
+
 ### Example
 
 As an example, consider what happens when versions of a fictitious com_example are installed.
