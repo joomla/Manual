@@ -339,6 +339,9 @@ Example json definition of an item in joomla.asset.json:
 ...
 ```
 
+If you include both `mystyle.css` and `mystyle.min.css` in the css folder, then Joomla uses the minified version. 
+If you switch on Debug in the Global Configuration, it uses the non-minified version.
+
 ### Methods to work with styles
 
 Asset Manager offers the following methods to work with style files:
